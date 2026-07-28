@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using TaskFlow.Api.Models;
 
-namespace TaskFlow.Api.Services
+namespace TaskFlow.Api.Services.IService
 {
     // The contract. AuthService depends on THIS, not on TokenService directly.
     public interface ITokenService

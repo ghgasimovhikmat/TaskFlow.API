@@ -1,6 +1,6 @@
 ﻿using static TaskFlow.Api.DTOs.AuthDtos;
 
-namespace TaskFlow.Api.Services
+namespace TaskFlow.Api.Services.IService
 {
     public interface IAuthService
     {

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using TaskFlow.Api.DTOs;
-using TaskFlow.Api.Services;
+using TaskFlow.Api.Services.IService;
 using static TaskFlow.Api.DTOs.AuthDtos;
 
 namespace TaskFlow.Api.Controllers
