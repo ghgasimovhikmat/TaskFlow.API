@@ -5,16 +5,16 @@ namespace TaskFlow.Api.DTOs
     public class TaskDtos
     {
         public record CreateTaskRequest(
-    string Title,
-    string? Description,
-    TaskPriority Priority,
-    DateTime? DueDate,
-    int? AssigneeId);
+            string Title,
+            string? Description,
+            TaskPriority Priority,
+            DateTime? DueDate,
+            int? AssigneeId);
 
         public record UpdateTaskRequest(
             string Title,
             string? Description,
-            TaskItem Status,
+            TaskState Status,
             TaskPriority Priority,
             DateTime? DueDate,
             int? AssigneeId);
@@ -23,7 +23,7 @@ namespace TaskFlow.Api.DTOs
             int Id,
             string Title,
             string? Description,
-            TaskItem Status,
+            TaskState Status,
             TaskPriority Priority,
             DateTime? DueDate,
             int ProjectId,
