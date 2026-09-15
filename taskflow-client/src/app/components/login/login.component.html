@@ -1,0 +1,21 @@
+<div class="auth-page">
+  <form class="auth-card" (ngSubmit)="submit()" #loginForm="ngForm">
+    <h2>Sign in to TaskFlow</h2>
+
+    <label>Email
+      <input type="email" name="email" [(ngModel)]="email" required email />
+    </label>
+
+    <label>Password
+      <input type="password" name="password" [(ngModel)]="password" required />
+    </label>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <button type="submit" [disabled]="loginForm.invalid || loading">
+      {{ loading ? 'Signing in…' : 'Sign in' }}
+    </button>
+
+    <p class="switch">No account? <a routerLink="/register">Register</a></p>
+  </form>
+</div>

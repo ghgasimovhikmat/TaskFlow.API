@@ -1,0 +1,25 @@
+<div class="auth-page">
+  <form class="auth-card" (ngSubmit)="submit()" #registerForm="ngForm">
+    <h2>Create your account</h2>
+
+    <label>Name
+      <input type="text" name="name" [(ngModel)]="name" required />
+    </label>
+
+    <label>Email
+      <input type="email" name="email" [(ngModel)]="email" required email />
+    </label>
+
+    <label>Password
+      <input type="password" name="password" [(ngModel)]="password" required minlength="6" />
+    </label>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <button type="submit" [disabled]="registerForm.invalid || loading">
+      {{ loading ? 'Creating account…' : 'Register' }}
+    </button>
+
+    <p class="switch">Already registered? <a routerLink="/login">Sign in</a></p>
+  </form>
+</div>
