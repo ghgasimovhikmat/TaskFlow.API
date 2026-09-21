@@ -1,0 +1,124 @@
+<div class="board-page">
+  <header>
+    <button class="ghost" (click)="goBack()">← Projects</button>
+    <h1>{{ project?.name ?? 'Board' }}</h1>
+    <span class="spacer"></span>
+  </header>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+  <p *ngIf="loading">Loading board…</p>
+
+  <div class="board" *ngIf="!loading">
+    <section class="column" *ngFor="let col of columns">
+      <div class="col-header">
+        <span class="dot" [ngClass]="col.status"></span>
+        {{ col.title }}
+        <span class="count">{{ countFor(col.status) }}</span>
+      </div>
+
+      <div class="col-body" cdkDropList
+           [id]="'list-' + col.status"
+           [cdkDropListData]="tasksFor(col.status)"
+           [cdkDropListConnectedTo]="listIds"
+           (cdkDropListDropped)="drop($event)">
+
+        <div class="task-card" *ngFor="let t of tasksFor(col.status); trackBy: trackById"
+             cdkDrag (click)="openTask(t)">
+          <span class="badge" [ngClass]="t.priority.toLowerCase()">{{ t.priority }}</span>
+          <h4>{{ t.title }}</h4>
+          <p class="desc" *ngIf="t.description">{{ t.description }}</p>
+          <div class="meta">
+            <span *ngIf="t.dueDate">📅 {{ t.dueDate | date:'MMM d' }}</span>
+            <span *ngIf="t.assigneeName">👤 {{ t.assigneeName }}</span>
+          </div>
+        </div>
+
+        <button class="add-btn" (click)="openAdd(col.status)">+ Add task</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Add task modal -->
+  <div class="overlay" *ngIf="addOpen" (click)="cancelAdd()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h3>New task</h3>
+      <input [(ngModel)]="newTitle" placeholder="Task title" />
+      <textarea [(ngModel)]="newDescription" rows="3" placeholder="Description (optional)"></textarea>
+      <div class="row">
+        <label>Priority
+          <select [(ngModel)]="newPriority">
+            <option>Low</option><option>Medium</option><option>High</option>
+          </select>
+        </label>
+        <label>Due date
+          <input type="date" [(ngModel)]="newDueDate" />
+        </label>
+      </div>
+      <div class="actions">
+        <button (click)="addTask()" [disabled]="!newTitle.trim()">Create task</button>
+        <button class="ghost" (click)="cancelAdd()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task detail modal -->
+  <div class="overlay" *ngIf="selected" (click)="closeTask()">
+    <div class="modal wide" (click)="$event.stopPropagation()">
+      <ng-container *ngIf="!editMode">
+        <span class="badge" [ngClass]="selected.priority.toLowerCase()">{{ selected.priority }}</span>
+        <h3>{{ selected.title }}</h3>
+        <p class="desc">{{ selected.description || 'No description' }}</p>
+        <div class="actions">
+          <button (click)="startEdit()">Edit</button>
+          <button class="danger" (click)="deleteTask()">Delete</button>
+          <button class="ghost" (click)="closeTask()">Close</button>
+        </div>
+
+        <div class="comments">
+          <h4>Comments ({{ comments.length }})</h4>
+          <div class="comment" *ngFor="let c of comments">
+            <div>
+              <strong>{{ c.userName }}</strong>
+              <span class="time">{{ c.createdAt | date:'MMM d, h:mm a' }}</span>
+              <button class="link" *ngIf="c.userId === currentUserId" (click)="deleteComment(c)">delete</button>
+            </div>
+            <p>{{ c.content }}</p>
+          </div>
+          <div class="comment-form">
+            <input [(ngModel)]="newComment" placeholder="Write a comment…" (keyup.enter)="addComment()" />
+            <button (click)="addComment()" [disabled]="!newComment.trim()">Post</button>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="editMode">
+        <h3>Edit task</h3>
+        <input [(ngModel)]="editTitle" placeholder="Task title" />
+        <textarea [(ngModel)]="editDescription" rows="3" placeholder="Description"></textarea>
+        <div class="row">
+          <label>Status
+            <select [(ngModel)]="editStatus">
+              <option value="Todo">To Do</option>
+              <option value="InProgress">In Progress</option>
+              <option value="Done">Done</option>
+            </select>
+          </label>
+          <label>Priority
+            <select [(ngModel)]="editPriority">
+              <option>Low</option><option>Medium</option><option>High</option>
+            </select>
+          </label>
+          <label>Due date
+            <input type="date" [(ngModel)]="editDueDate" />
+          </label>
+        </div>
+        <div class="actions">
+          <button (click)="saveEdit()" [disabled]="saving || !editTitle.trim()">
+            {{ saving ? 'Saving…' : 'Save' }}
+          </button>
+          <button class="ghost" (click)="editMode = false">Cancel</button>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

@@ -4,6 +4,8 @@ import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { authGuard } from './guards/auth.guard';
+import { BoardComponent } from './components/board/board.component';
+
 
 const routes: Routes = [
 
@@ -11,7 +13,8 @@ const routes: Routes = [
   {path:'register',component:RegisterComponent},
   {path:'dashboard',component:DashboardComponent,canActivate:[authGuard]},
   {path:'',component:LoginComponent},
-  {path:'**',redirectTo: '/dashboard' }
+  {path:'**',redirectTo: '/dashboard' },
+  { path: 'projects/:id/board', component: BoardComponent, canActivate: [authGuard] }
 
 ];
 

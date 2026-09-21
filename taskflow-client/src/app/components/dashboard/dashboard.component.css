@@ -1,5 +1,24 @@
-.dashboard { font-family: system-ui, sans-serif; padding: 1.5rem; }
+.dashboard { padding: 1.5rem; max-width: 1000px; margin: 0 auto; }
 header { display: flex; justify-content: space-between; align-items: center; }
 header h1 { margin: 0; font-size: 1.4rem; }
-header button { margin-left: 1rem; padding: 0.4rem 0.8rem; border: none;
-  border-radius: 6px; background: #dc2626; color: #fff; cursor: pointer; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin: 1.5rem 0 1rem; }
+.toolbar h2 { margin: 0; font-size: 1.05rem; }
+
+.project-form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1rem; margin-bottom: 1.25rem;
+  display: flex; flex-direction: column; gap: 0.6rem; }
+.project-form h3 { margin: 0; }
+.project-form input, .project-form textarea { padding: 0.55rem 0.7rem; border: 1px solid var(--border);
+  border-radius: 8px; font: inherit; }
+.project-form .actions, .card .actions { display: flex; gap: 0.5rem; }
+.project-form .actions button[type="button"] { background: #eef0f8; color: var(--text); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1rem; }
+.card h3 { margin: 0 0 0.4rem; }
+.card .meta { color: var(--muted); font-size: 0.8rem; }
+.card .actions { margin-top: 0.75rem; }
+.card .actions button:not(.danger):not(.open) { background: #eef0f8; color: var(--text); }
+.card .actions button.open { background: var(--primary); color: #fff; }

@@ -6,5 +6,44 @@
       <button (click)="logout()">Log out</button>
     </div>
   </header>
-  <p>Project dashboard coming in the next step.</p>
+
+  <div class="toolbar">
+
+    <h2>My Projects</h2>
+    <button (click)="openForm()"> + New Projects </button>
+  </div>
+
+  <p class="error" *ngIf="error">{{error}} </p>
+
+  <p *ngIf="loading">Loading…</p>
+
+  <form class="project-form" *ngIf="showForm" (ngSubmit)="submit()" #projectForm="ngForm">
+
+    <h3> {{editingId==null? 'New Project':'Edit Project'}}</h3>
+
+    <input type="text" name="name" [(ngModel)]="name"  placeholder="Project name"  required/>
+
+    <textarea name="description" [(ngModel)]="description" placeholder="Description (optional)"></textarea>
+
+     <div class="actions">
+      <button type="submit" [disabled]="projectForm.invalid">Save</button>
+      <button type="button" (click)="cancelForm()">Cancel</button>
+    </div>
+  </form>
+
+
+  <div class="grid" *ngIf="!loading">
+    <div class="card" *ngFor="let p of projects">
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.description || 'No description' }}</p>
+      <p class="meta">{{ p.taskCount }} task{{ p.taskCount === 1 ? '' : 's' }}</p>
+      <div class="actions">
+        <button (click)="openForm(p)">Edit</button>
+        <button class="danger" (click)="remove(p)">Delete</button>
+      </div>
+    </div>
+    <p *ngIf="projects.length === 0">No projects yet — create your first one.</p>
+  </div>
 </div>
+
+

@@ -1,0 +1,62 @@
+.board-page { padding: 1.25rem 1.5rem; max-width: 1400px; margin: 0 auto; }
+.board-page > header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.board-page h1 { font-size: 1.3rem; margin: 0; }
+.spacer { flex: 1; }
+
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: start; }
+.column { background: #ebeefa; border-radius: var(--radius); padding: 0.7rem; }
+.col-header { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; padding: 0.25rem 0.35rem 0.75rem; }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot.Todo { background: #94a3b8; }
+.dot.InProgress { background: var(--primary); }
+.dot.Done { background: #16a34a; }
+.count { margin-left: auto; background: #fff; border-radius: 999px; padding: 0 0.55rem; font-size: 0.75rem; color: var(--muted); }
+
+.col-body { min-height: 60px; display: flex; flex-direction: column; gap: 0.6rem; }
+.task-card { background: var(--surface); border: 1px solid transparent; border-radius: 10px;
+  padding: 0.7rem 0.8rem; box-shadow: var(--shadow); cursor: grab; }
+.task-card:hover { border-color: var(--primary); }
+.task-card h4 { margin: 0.35rem 0 0.25rem; font-size: 0.92rem; }
+.task-card .desc { margin: 0; color: var(--muted); font-size: 0.8rem; }
+.task-card .meta { display: flex; gap: 0.75rem; margin-top: 0.5rem; color: var(--muted); font-size: 0.75rem; }
+
+/* CDK drag visuals */
+.cdk-drag-preview { box-shadow: 0 10px 28px rgba(30,34,53,.22); transform: rotate(1.5deg); }
+.cdk-drag-placeholder { opacity: 0.35; }
+.cdk-drag-animating { transition: transform 180ms ease; }
+.col-body.cdk-drop-list-dragging .task-card:not(.cdk-drag-placeholder) { transition: transform 180ms ease; }
+
+.add-btn { background: transparent; color: var(--muted); border: 1px dashed #c9cede;
+  padding: 0.5rem; border-radius: 8px; cursor: pointer; }
+.add-btn:hover { color: var(--primary); border-color: var(--primary); }
+
+.badge { font-size: 0.66rem; padding: 0.14rem 0.5rem; border-radius: 999px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; }
+.badge.low { background: #e2e8f0; color: #475569; }
+.badge.medium { background: #fef3c7; color: #b45309; }
+.badge.high { background: #fee2e2; color: #b91c1c; }
+
+/* Modals */
+.overlay { position: fixed; inset: 0; background: rgba(20,22,40,.45); z-index: 50;
+  display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal { background: var(--surface); border-radius: var(--radius); padding: 1.4rem;
+  width: 420px; max-width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.modal.wide { width: 540px; }
+.modal h3 { margin: 0.5rem 0 0.9rem; }
+.modal input, .modal textarea, .modal select { width: 100%; padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border); border-radius: 8px; font: inherit; margin-bottom: 0.7rem; background: #fbfcfe; }
+.modal .row { display: flex; gap: 0.75rem; }
+.modal .row label { flex: 1; font-size: 0.78rem; color: var(--muted); }
+.actions { display: flex; gap: 0.5rem; margin-top: 0.4rem; }
+.desc { color: var(--muted); }
+
+/* Comments */
+.comments { margin-top: 1.25rem; border-top: 1px solid var(--border); padding-top: 0.9rem; }
+.comments h4 { margin: 0 0 0.7rem; font-size: 0.9rem; }
+.comment { padding: 0.55rem 0.7rem; background: #f7f8fc; border-radius: 8px; margin-bottom: 0.5rem; }
+.comment .time { color: var(--muted); font-size: 0.72rem; margin: 0 0.5rem; }
+.comment p { margin: 0.25rem 0 0; font-size: 0.88rem; }
+.comment-form { display: flex; gap: 0.5rem; }
+.comment-form input { flex: 1; margin-bottom: 0; }
+.link { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.72rem; padding: 0; }
+.link:hover { color: var(--danger); }

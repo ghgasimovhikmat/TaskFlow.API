@@ -5,14 +5,15 @@ import { map } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import { ApiResponse } from '../models/api-response.model';
 import { LoginRequest, RegisterRequest, TokenResponse } from '../models/auth.model';
+import { ApiService } from './api.service';
 
 @Injectable({ providedIn: 'root' })
-export class AuthService {
+export class AuthService extends ApiService {
   private readonly accessKey = 'taskflow.accessToken';
   private readonly refreshKey = 'taskflow.refreshToken';
   private readonly userKey = 'taskflow.user';
 
-  constructor(private http: HttpClient) {}
+  constructor(http: HttpClient) { super(http);}
 
   register(request: RegisterRequest): Observable<TokenResponse> {
     return this.postAuth<RegisterRequest>('register', request);
@@ -68,14 +69,9 @@ export class AuthService {
   }
 
   private postAuth<TReq>(endpoint: string, body: TReq): Observable<TokenResponse> {
-    return this.http.post<ApiResponse<TokenResponse>>(`${environment.apiUrl}/auth/${endpoint}`, body)
-    .pipe(
-      map(res => {
-        if (!res.success || !res.data) throw new Error(res.message);
-        this.storeSession(res.data);
-        return res.data;
-      })
-    );
+    return this.unwrap(
+      this.http.post<ApiResponse<TokenResponse>>(`${this.base}/auth/${endpoint}`, body)
+    ).pipe(tap(tokens => this.storeSession(tokens)));
   }
 
   private storeSession(tokens: TokenResponse): void {
@@ -92,3 +88,7 @@ export class AuthService {
     localStorage.removeItem(this.userKey);
   }
 }
+function tap(arg0: (tokens: any) => void): import("rxjs").OperatorFunction<TokenResponse, TokenResponse> {
+  throw new Error('Function not implemented.');
+}
+
